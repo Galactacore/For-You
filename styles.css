@@ -1,0 +1,187 @@
+:root {
+  --bg: #0f1020;
+  --panel: #191b33;
+  --text: #eff2ff;
+  --muted: #afb8de;
+  --accent: #7c8cff;
+  --accent-2: #49dcb1;
+  --danger: #ff6b7f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1a1f4d, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+
+.hero h1 {
+  margin-bottom: 0.4rem;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin: 1rem auto 2rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.panel {
+  background: rgba(25, 27, 51, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.controls select,
+.controls button,
+.custom-vote-form input,
+.custom-vote-form button {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-radius: 10px;
+  border: none;
+  padding: 0.68rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+.controls button,
+.custom-vote-form button,
+.vote-btn {
+  background: linear-gradient(90deg, var(--accent), #9582ff);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.controls button:hover,
+.custom-vote-form button:hover,
+.vote-btn:hover {
+  filter: brightness(1.08);
+}
+
+.status {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  min-height: 1.2rem;
+}
+
+.song-list,
+.choice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 390px;
+  overflow: auto;
+}
+
+.song-item,
+.choice-item {
+  display: grid;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.7rem;
+}
+
+.song-title {
+  font-weight: 700;
+}
+
+.song-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.song-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.info-btn,
+.vote-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.info-btn {
+  background: #30355f;
+  color: var(--text);
+}
+
+.choice-count {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.song-info {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.song-info.empty {
+  min-height: 120px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chip {
+  font-size: 0.74rem;
+  color: #04170f;
+  background: var(--accent-2);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+  font-weight: 700;
+}
+
+.custom-vote-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.song-info a {
+  color: #9ab2ff;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 0 1rem 1.5rem;
+}
+
+@media (max-width: 740px) {
+  .custom-vote-form {
+    grid-template-columns: 1fr;
+  }
+}

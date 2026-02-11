@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulsePlay | Trending Songs by Location</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>PulsePlay</h1>
+    <p>Discover trending songs by location, vote for people’s choice, and explore track details.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel controls">
+      <h2>Choose a Location</h2>
+      <label for="countrySelect">Country / Region</label>
+      <select id="countrySelect" aria-label="Choose country">
+        <option value="us">United States</option>
+        <option value="gb">United Kingdom</option>
+        <option value="ca">Canada</option>
+        <option value="in">India</option>
+        <option value="au">Australia</option>
+        <option value="ng">Nigeria</option>
+        <option value="za">South Africa</option>
+        <option value="jp">Japan</option>
+        <option value="br">Brazil</option>
+        <option value="de">Germany</option>
+      </select>
+      <button id="loadSongsBtn">Load Trending Songs</button>
+      <p id="status" role="status" class="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>Trending in <span id="currentRegion">United States</span></h2>
+      </div>
+      <ul id="songList" class="song-list"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>People’s Choice</h2>
+        <span class="chip">Community votes</span>
+      </div>
+
+      <form id="customVoteForm" class="custom-vote-form">
+        <input id="customSongTitle" type="text" placeholder="Song title" required />
+        <input id="customArtist" type="text" placeholder="Artist" required />
+        <button type="submit">Add + Vote</button>
+      </form>
+
+      <ul id="peopleChoiceList" class="choice-list"></ul>
+    </section>
+
+    <section class="panel song-info-panel">
+      <h2>Song Information</h2>
+      <div id="songInfo" class="song-info empty">
+        Select a song to view artist, album, release date, and preview info.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data source: Apple Music public RSS feed. Community voting is stored in your browser.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
